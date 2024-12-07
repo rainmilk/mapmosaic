@@ -15,7 +15,7 @@ def detect_mosaic_images(first_detection_model, second_detection_model, img_file
     print('image path: %s, begin image detection ......' % cfg.source)
 
     # 打印进度条
-    process_bar = tqdm(initial=1, total=len(img_files), ncols=80)
+    process_bar = tqdm(initial=0, total=len(img_files), ncols=80)
 
     for i, img_file in enumerate(img_files):
         # print('[%s/%s] detection ...... ' % (i+1, img_cnt))

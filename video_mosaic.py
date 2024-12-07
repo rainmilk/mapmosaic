@@ -152,7 +152,7 @@ def video_mosaic_service(cfg):
         if file_or_path == Constant.FILE:
             # 接收控制台输入处理后视频的保存路径: 若为目录, 则后缀名默认为原视频_mosaic.avi
             user_input_save_path = (
-                input(r'请输入 保存路径】 (以\分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s):'
+                input(r'请输入 【保存路径】 (以\分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s):'
                       % (video_support_extensions,
                          Constant.VIDEO_DEFAULT_ADD_CONSTANT + '.' + Constant.VIDEO_DEFAULT_SAVE_SUFFIX)))
 

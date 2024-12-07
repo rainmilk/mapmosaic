@@ -9,12 +9,12 @@ gdown "https://drive.google.com/uc?id=1dIyJooVaowaNUj0R1Q-HUnu-utiGsEj8&confirm=
 ## video detection by shell
 
 ```shell
-python video_mosaic.py --source E:\projects\Project_data_mask\image\video_fps4.mp4 --save_path result/videos/videos_fp4.avi
+python map_mosaic.py --source E:\projects\Project_data_mask\image\video_fps4.mp4 --save_path result/videos/videos_fp4.avi
 ```
 
 ## video detection by exe
 ```shell
 pip install pyinstaller
-pyinstaller -F --hidden-import=omegaconf video_mosaic.py
-./dist/video_mosaic.exe
+pyinstaller -F --hidden-import=omegaconf map_mosaic.py
+./dist/map_mosaic.exe
 ```

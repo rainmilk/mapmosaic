@@ -1,21 +1,25 @@
 
 
 class Constant:
+    # model
     DEVICE_CPU = 'cpu'
 
+    # common
     Y = 'Y'
     Y_LOWER = 'y'
-    N ='N'
+    N = 'N'
     N_LOWER = 'n'
-
-    MOSAIC = 'mosaic'
-    NORMAL_MOSAIC = 'normal_mosaic'
-
-    # path and file
+    IMAGE_INPUT = 'I'
+    IMAGE_INPUT_LOWER = 'i'
+    VIDEO_INPUT = 'V'
+    VIDEO_INPUT_LOWER = 'v'
     DIR = 'dir'
     FILE = 'file'
     ERROR = 'error'
-    FILE_SUFFIX = '_mosaic.avi'
+
+    # video
+    VIDEO_DEFAULT_ADD_CONSTANT = '_mosaic'
+    VIDEO_DEFAULT_SAVE_SUFFIX = 'avi'
     AVI = 'avi'
     MP4 = 'mp4'
     FLV = 'flv'
@@ -24,6 +28,19 @@ class Constant:
     FOURCC_MP4V = 'MP4V'
     FOURCC_FLV1 = 'FLV1'
 
+    # image
+    JPG = 'jpg'
+    JPEG = 'jpeg'
+    JPE = 'jpe'
+    PNG = 'png'
+    TIF = 'tif'
+    TIFF = 'tiff'
+    BMP = 'bmp'
+    IMAGE_DEFAULT_ADD_CONSTANT = '_mosaic'
+
+    # input
+    MOSAIC = 'mosaic'
+    NORMAL_MOSAIC = 'normal_mosaic'
+
     # video frames
-    MP4 = 'mp4'
-    FRAME_MAX_STRIDE = 32
+    DETECT_MAX_STRIDE = 32

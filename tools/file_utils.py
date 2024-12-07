@@ -1,14 +1,16 @@
 from config.config import Constant
 import os
+import re
 
 
-# todo 可修改
-video_extensions = ['.avi', '.mp4', '.flv', '.mov', '.wmv', '.mpg', '.mkv']
-support_extensions = [Constant.AVI, Constant.MP4, Constant.FLV]
+video_support_extensions = [Constant.AVI, Constant.MP4, Constant.FLV]
+img_support_extensions = [Constant.JPG, Constant.JPEG, Constant.JPE, Constant.PNG,  Constant.TIF, Constant.TIFF,
+                          Constant.BMP]
 
 
 def is_path(user_input):
     return os.path.exists(user_input)
+
 
 def check_path(filepath):
     result = ''
@@ -21,11 +23,11 @@ def check_path(filepath):
     return result
 
 
-def check_input_save_path(save_path):
+def check_input_save_path(save_path, extensions):
     result = False
     if '.' in save_path:
         save_dir, save_file = os.path.split(save_path)
-        if save_file.split(".")[-1].lower() in support_extensions and check_path(save_dir) == Constant.DIR:
+        if save_file.split(".")[-1].lower() in extensions and check_path(save_dir) == Constant.DIR:
             result = True
 
     elif check_path(save_path) == Constant.DIR:
@@ -34,10 +36,33 @@ def check_input_save_path(save_path):
     return result
 
 
-def get_video_files_in_directory(directory):
+def get_files_in_directory(directory, file_extensions):
     files_list = []
     for file in os.listdir(directory):
         if os.path.isfile(os.path.join(directory, file)):
-            if any(file.endswith(ext) for ext in video_extensions):
+            if any(file.endswith(ext) for ext in file_extensions):
                 files_list.append(file)
     return files_list
+
+
+def get_default_save_path(original_file_path, save_dir, add_content, default_suffix=''):
+    _, original_file = os.path.split(original_file_path)
+    file_name, file_suffix = original_file.split(".")
+    if default_suffix == '':
+        default_suffix = file_suffix
+
+    save_file = file_name + add_content + '.' + default_suffix
+    save_path = os.path.join(save_dir, save_file)
+    return save_path
+
+
+def is_valid_number(input_str):
+    # 正则表达式匹配0-1之间的2位小数
+    pattern = r"^0\.\d{2}$|^1\.00$"
+    return bool(re.match(pattern, input_str))
+
+
+def get_print_len(print_cnt, print_str):
+    first_len = (print_cnt - len(print_str)) // 2
+    last_len = print_cnt - len(print_str) - first_len
+    return first_len, last_len

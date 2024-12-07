@@ -1,6 +1,7 @@
 import numpy as np
 import cv2
 import torch
+from config.config import Constant
 
 
 def do_normal_mosaic_for_img(img, x1, y1, x2, y2):
@@ -52,3 +53,15 @@ def add_mosaic_for_img(frame, bboxes, mosaic_type):
             frame = do_normal_mosaic_for_img(frame, img_x1, img_y1, img_x2, img_y2)
 
     return frame
+
+
+# must be multiple of max stride 32, if not then update
+def detect_img_size_update(img_size):
+    img_w, img_h = img_size
+    if img_w % Constant.DETECT_MAX_STRIDE != 0:
+        img_w = (img_w // Constant.DETECT_MAX_STRIDE + 1) * Constant.DETECT_MAX_STRIDE
+
+    if img_h % Constant.DETECT_MAX_STRIDE != 0:
+        img_h = (img_w // Constant.DETECT_MAX_STRIDE + 1) * Constant.DETECT_MAX_STRIDE
+    img_size = [img_w, img_h]
+    return img_size

@@ -13,13 +13,12 @@ def is_path(user_input):
 
 
 def check_path(filepath):
-    result = ''
+    result = Constant.ERROR
     if os.path.isdir(filepath):
         result = Constant.DIR
     elif os.path.isfile(filepath):
         result = Constant.FILE
-    else:
-        result = Constant.ERROR
+
     return result
 
 
@@ -34,6 +33,25 @@ def check_input_save_path(save_path, extensions):
         result = True
 
     return result
+
+
+def check_single_path(file_path, extensions):
+    result = False
+    if '.' in file_path:
+        save_dir, save_file = os.path.split(file_path)
+        if save_file.split(".")[-1].lower() in extensions and check_path(save_dir) == Constant.DIR:
+            result = True
+    return result
+
+
+def check_source_correct(source_path):
+    source_correct = is_path(source_path)
+    file_or_path = check_path(source_path)
+    if file_or_path == Constant.FILE:
+        path_in_support_suffix = check_single_path(source_path, video_support_extensions)
+        if not path_in_support_suffix:
+            source_correct = False
+    return source_correct
 
 
 def get_files_in_directory(directory, file_extensions):

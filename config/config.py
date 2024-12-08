@@ -25,7 +25,8 @@ class Constant:
     FLV = 'flv'
     FOURCC_MP42 = 'MP42'
     FOURCC_XVID = 'XVID'
-    FOURCC_MP4V = 'MP4V'
+    FOURCC_MP4V = 'mp4v'
+    FOURCC_H264 = 'h264'
     FOURCC_FLV1 = 'FLV1'
 
     # image

@@ -1,28 +1,27 @@
 import sys
 import os
 from tqdm import tqdm
-import time
 
 from ultralytics import YOLO
 import cv2
 
 from config.config import Constant
 from tools.mosaic_utils import add_mosaic_for_img, detect_img_size_update
-from tools.file_utils import (video_support_extensions, is_path, check_path, check_input_save_path,
-                              get_files_in_directory, get_default_save_path)
+from tools.file_utils import (video_support_extensions, check_path, check_input_save_path, check_source_correct,
+                              get_files_in_directory, get_default_save_path, check_single_path)
 from VideoFrames import VideoFrames
 
 
 def video_detection(video_capture, frames_factory, video_writer, first_detection_model, second_detection_model,
                     img_size, video_path, video_num, video_cnt, cfg):
-    print('[%s/%s] image path: %s, begin video detection ......' % (video_num, video_cnt, video_path))
+    print('[%s/%s] video path: %s, begin video detection ......' % (video_num, video_cnt, video_path))
     print('batch_size : ', cfg.batch)
     print('batch_cnt : ', frames_factory.last_batch + 1)
     currentframe = 0
     batch_frames = []
 
     # 打印进度条
-    process_bar = tqdm(initial=frames_factory.batch_number + 1, total=frames_factory.last_batch + 1, ncols=80)
+    process_bar = tqdm(initial=frames_factory.batch_number, total=frames_factory.last_batch+1, ncols=80)
 
     while True:
         # reading from frame
@@ -51,6 +50,7 @@ def video_detection(video_capture, frames_factory, video_writer, first_detection
 
         if len(frames_factory.frames) - 1 == frames_factory.last_batch:
             break
+    process_bar.update(1)
     process_bar.close()
     print('detection finished!')
 
@@ -137,11 +137,11 @@ def video_mosaic_service(cfg):
     while detect_flg:
         # (1) 接收控制台输入处理视频路径: 单独视频或者批量路径
         user_input_source = (
-            input(r'请输入 【待处理视频的路径】 (以\分割, 若输入为视频目录, 则默认批量处理目录下的所有视频):'))
+            input('\n请输入 【待处理视频的路径】 (以\\分割, 若输入为视频目录, 则默认批量处理目录下的所有视频)>')).strip()
 
-        while not is_path(user_input_source):
+        while not check_source_correct(user_input_source):
             print("输入的不是有效路径！")
-            user_input_source = (input(r'请重新输入:'))
+            user_input_source = (input(r'请重新输入>')).strip()
 
         cfg.source = user_input_source
 
@@ -149,19 +149,19 @@ def video_mosaic_service(cfg):
         file_or_path = check_path(user_input_source)
 
         # (2) 处理单个视频
-        if file_or_path == Constant.FILE:
+        if file_or_path == Constant.FILE and check_single_path(user_input_source, video_support_extensions):
             # 接收控制台输入处理后视频的保存路径: 若为目录, 则后缀名默认为原视频_mosaic.avi
             user_input_save_path = (
-                input(r'请输入 【保存路径】 (以\分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s):'
+                input('\n请输入 【保存路径】 (以\\分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s)>'
                       % (video_support_extensions,
-                         Constant.VIDEO_DEFAULT_ADD_CONSTANT + '.' + Constant.VIDEO_DEFAULT_SAVE_SUFFIX)))
+                         Constant.VIDEO_DEFAULT_ADD_CONSTANT + '.' + Constant.VIDEO_DEFAULT_SAVE_SUFFIX))).strip()
 
             # 判断输入的保存路径是否正确
             save_path_flg = check_input_save_path(user_input_save_path, video_support_extensions)
 
             while not save_path_flg:
                 print("输入错误, 目录不存在或文件后缀错误, 目前只支持以下视频格式: %s!" % video_support_extensions)
-                user_input_save_path = input(r'请重新输入 :')
+                user_input_save_path = input(r'请重新输入>').strip()
                 save_path_flg = check_input_save_path(user_input_save_path, video_support_extensions)
 
             # 若输入为目录, 则视频保存名称为 原视频_mosaic.avi
@@ -179,17 +179,16 @@ def video_mosaic_service(cfg):
 
         # (3) 批量处理目录下的所有视频
         elif file_or_path == Constant.DIR:
-
             # 校验目录下是否存在视频文件
             video_files = get_files_in_directory(cfg.source, video_support_extensions)
 
             if len(video_files) > 0:
                 # 接收控制台输入处理后视频的保存路径: 批量处理此处只可以输入目录
-                user_input_save_path = (input(r'请输入 【保存目录】 (以\分割):'))
+                user_input_save_path = (input('\n请输入 【保存目录】 (以\\分割)>')).strip()
                 check_save_path = check_path(user_input_save_path)
                 while check_save_path != Constant.DIR:
                     print("错误, 文件目录输入错误或者文件目录不存在！")
-                    user_input_save_path = input(r'请重新输入:')
+                    user_input_save_path = input(r'请重新输入>').strip()
                     check_save_path = check_path(user_input_save_path)
                 cfg.save_path = user_input_save_path
 
@@ -210,14 +209,14 @@ def video_mosaic_service(cfg):
                 print('%s 目录下不存在视频文件, 请确认路径是否正确！' % cfg.source)
 
         # (4) 是否继续检测
-        continue_detect_flg = input('是否继续检测视频 (y/n):')
+        continue_detect_flg = input('\n是否继续检测视频 (y/n)>').strip()
 
         while continue_detect_flg not in [Constant.Y, Constant.Y_LOWER, Constant.N, Constant.N_LOWER]:
-            continue_detect_flg = input('输入错误, 是否继续检测视频(y/n):')
+            continue_detect_flg = input('输入错误, 是否继续检测视频(y/n)>').strip()
 
         detect_flg = True if continue_detect_flg in [Constant.Y, Constant.Y_LOWER] else False
 
-    input("检测完成! 按任意键退出...")
+    input("\n检测完成! 按任意键退出...")
 
     # 关闭程序
     sys.exit()

@@ -45,56 +45,56 @@ if __name__ == '__main__':
     if torch.cuda.is_available():
         num_gpus = torch.cuda.device_count()
         opt.device = torch.cuda.current_device()
-        print('检测到gpu, gpu个数: %d, 使用 gpu:%s 进行检测......' % (num_gpus, opt.device))
+        print('\n检测到gpu, gpu个数: %d, 使用 gpu:%s 进行检测......' % (num_gpus, opt.device))
     else:
         opt.device = Constant.DEVICE_CPU
-        print('未检测到gpu, 使用 [%s] 进行检测......' % opt.device)
+        print('\n未检测到gpu, 使用 [%s] 进行检测......' % opt.device)
 
     # (3) 控制台修改马赛克模式
     print_str = '马赛克模式'
     first_len, last_len = get_print_len(opt.print_note_cnt, print_str)
     print('\n', '*' * first_len, print_str, '*' * last_len)
 
-    change_mosaic = input('默认为【高斯马赛克】, 是否修改为【常规马赛克】 (y/n):')
+    change_mosaic = input('\n默认为【高斯马赛克】, 是否修改为【常规马赛克】 (y/n)>').strip()
     while change_mosaic not in [Constant.Y, Constant.Y_LOWER, Constant.N, Constant.N_LOWER]:
-        change_mosaic = input('输入错误, 是否修改为常规马赛克(y/n):')
+        change_mosaic = input('输入错误, 是否修改为常规马赛克(y/n)>').strip()
 
     if change_mosaic in [Constant.Y, Constant.Y_LOWER]:
         opt.mosaic_type = Constant.MOSAIC
-        print('设置成功, 马赛克模型已【修改为常规马赛克】!')
+        print('\n设置成功, 马赛克模型已【修改为常规马赛克】!')
 
     # (4) 控制台修改模型 conf 和 iou
     print_str = '模型 conf 和 iou'
     first_len, last_len = get_print_len(opt.print_note_cnt, print_str)
     print('\n', '*' * first_len, print_str, '*' * last_len)
 
-    print('【车牌检测模型】 conf: %.2f, iou: %.2f ; \n【人脸检测模型】 conf: %.2f, iou: %.2f.' %
+    print('【车牌检测模型】 conf: %.2f, iou: %.2f \n【人脸检测模型】 conf: %.2f, iou: %.2f' %
           (opt.plate_conf, opt.plate_iou, opt.face_conf, opt.face_iou))
-    modify_iou_conf = input('是否需要修改模型的 conf 和 iou (y/n):')
+    modify_iou_conf = input('\n是否需要修改模型的 conf 和 iou (y/n)>').strip()
     while modify_iou_conf not in [Constant.Y, Constant.Y_LOWER, Constant.N, Constant.N_LOWER]:
-        modify_iou_conf = input('输入错误, 是否需要修改模型的 conf 和 iou (y/n):')
+        modify_iou_conf = input('输入错误, 是否需要修改模型的 conf 和 iou (y/n)>').strip()
 
     if change_mosaic in [Constant.Y, Constant.Y_LOWER]:
-        plate_conf_input = input('请输入【车牌检测】模型, 修改后的conf (0-1之间的2位小数):')
+        plate_conf_input = input('\n请输入【车牌检测】模型, 修改后的conf (0-1之间的2位小数)>').strip()
         while not is_valid_number(plate_conf_input):
-            plate_conf_input = input('输入有误，请重新输入 (0-1之间的2位小数):')
+            plate_conf_input = input('输入有误，请重新输入 (0-1之间的2位小数)>').strip()
         opt.plate_conf = float(plate_conf_input)
 
-        plate_iou_input = input('请输入【车牌检测】模型, 修改后的iou (0-1之间的2位小数):')
+        plate_iou_input = input('\n请输入【车牌检测】模型, 修改后的iou (0-1之间的2位小数)>').strip()
         while not is_valid_number(plate_iou_input):
-            plate_iou_input = input('输入有误，请重新输入 (0-1之间的2位小数):')
+            plate_iou_input = input('输入有误，请重新输入 (0-1之间的2位小数)>').strip()
         opt.plate_iou = float(plate_iou_input)
 
-        face_conf_input = input('请输入【人脸检测】模型, 修改后的conf (0-1之间的2位小数):')
+        face_conf_input = input('\n请输入【人脸检测】模型, 修改后的conf (0-1之间的2位小数)>').strip()
         while not is_valid_number(face_conf_input):
-            face_conf_input = input('输入有误，请重新输入 (0-1之间的2位小数):')
+            face_conf_input = input('输入有误，请重新输入 (0-1之间的2位小数)>').strip()
         opt.face_conf = float(face_conf_input)
 
-        face_iou_input = input('请输入【人脸检测】模型, 修改后的iou (0-1之间的2位小数):')
+        face_iou_input = input('\n请输入【人脸检测】模型, 修改后的iou (0-1之间的2位小数)>').strip()
         while not is_valid_number(face_iou_input):
-            face_iou_input = input('输入有误，请重新输入 (0-1之间的2位小数):')
+            face_iou_input = input('输入有误，请重新输入 (0-1之间的2位小数)>').strip()
         opt.face_iou = float(face_iou_input)
-        print('修改成功, 【修改后】的车牌检测模型 conf: %.2f, iou: %.2f ; 人脸检测模型 conf: %.2f, iou: %.2f.' %
+        print('\n修改成功, 【修改后】的车牌检测模型 conf: %.2f, iou: %.2f ; 人脸检测模型 conf: %.2f, iou: %.2f.' %
               (opt.plate_conf, opt.plate_iou, opt.face_conf, opt.face_iou))
 
     # (5) 控制台选择图片/视频检测
@@ -102,13 +102,19 @@ if __name__ == '__main__':
     first_len, last_len = get_print_len(opt.print_note_cnt, print_str)
     print('\n', '*' * first_len, print_str, '*' * last_len)
 
-    img_or_video_detect = input('请选择进行图片(i)/视频检测(v): ')
+    img_or_video_detect = input('\n请选择进行图片(i)/视频检测(v)>').strip()
     while img_or_video_detect not in [Constant.IMAGE_INPUT, Constant.IMAGE_INPUT_LOWER, Constant.VIDEO_INPUT, Constant.VIDEO_INPUT_LOWER]:
-        img_or_video_detect = input('输入有误, 请重新输入(i/v): ')
+        img_or_video_detect = input('输入有误, 请重新输入(i/v)>').strip()
     if img_or_video_detect in [Constant.IMAGE_INPUT, Constant.IMAGE_INPUT_LOWER]:
-        print('进入【图片检测模块】！')
+        print_str = '图片检测模块'
+        first_len, last_len = get_print_len(opt.print_note_cnt, print_str)
+        print('\n', '*' * first_len, print_str, '*' * last_len)
+
         image_mosaic.image_mosaic_service(opt)
 
     elif img_or_video_detect in [Constant.VIDEO_INPUT, Constant.VIDEO_INPUT_LOWER]:
-        print('进入【视频检测模块】！')
+        print_str = '视频检测模块'
+        first_len, last_len = get_print_len(opt.print_note_cnt, print_str)
+        print('\n', '*' * first_len, print_str, '*' * last_len)
+
         video_mosaic.video_mosaic_service(opt)

@@ -64,11 +64,11 @@ def image_mosaic_service(cfg):
     while detect_flg:
         # (1) 接收控制台输入处理图片路径: 单张图片或者批量路径
         user_input_source = (
-            input(r'请输入 【待处理图片的路径】(以\分割, 若输入为图片目录, 则默认批量处理目录下的所有图片):'))
+            input('\n请输入 【待处理图片的路径】(以\\分割, 若输入为图片目录, 则默认批量处理目录下的所有图片)>')).strip()
 
         while not is_path(user_input_source):
             print("输入的不是有效路径！")
-            user_input_source = (input(r'请重新输入:'))
+            user_input_source = (input(r'请重新输入>')).strip()
 
         cfg.source = user_input_source
 
@@ -79,15 +79,15 @@ def image_mosaic_service(cfg):
         if file_or_path == Constant.FILE:
             # 接收控制台输入处理后图片的保存路径: 若为目录, 则后缀名默认为原图片_mosaic(后缀与原始图片一致)
             user_input_save_path = (
-                input(r'请输入 【保存路径】(以\分割, 保存图片格式支持 %s, 默认保存名称为 原图片_mosaic):' %
-                      img_support_extensions))
+                input('\n请输入 【保存路径】(以\\分割, 保存图片格式支持 %s, 默认保存名称为 原图片_mosaic)>' %
+                      img_support_extensions)).strip()
 
             # 判断输入的保存路径是否正确
             save_path_flg = check_input_save_path(user_input_save_path, img_support_extensions)
 
             while not save_path_flg:
                 print("输入错误, 目录不存在或文件后缀错误, 目前只支持以下图片格式: %s!" % img_support_extensions)
-                user_input_save_path = input(r'请重新输入 :')
+                user_input_save_path = input(r'请重新输入>').strip()
                 save_path_flg = check_input_save_path(user_input_save_path, img_support_extensions)
 
             # 若输入为目录, 则图片保存名称为 原图片_mosaic(后缀与原始图片一致)
@@ -108,11 +108,11 @@ def image_mosaic_service(cfg):
 
             if len(img_files) > 0:
                 # 接收控制台输入处理后图片的保存路径: 批量处理此处只可以输入目录
-                user_input_save_path = (input(r'请输入 【保存目录】 (以\分割):'))
+                user_input_save_path = (input('\n请输入 【保存目录】 (以\\分割)>')).strip()
                 check_save_path = check_path(user_input_save_path)
                 while check_save_path != Constant.DIR:
                     print("错误, 文件目录输入错误或者文件目录不存在！")
-                    user_input_save_path = input(r'请重新输入:')
+                    user_input_save_path = input(r'请重新输入>').strip()
                     check_save_path = check_path(user_input_save_path)
                 cfg.save_path = user_input_save_path
 
@@ -125,14 +125,14 @@ def image_mosaic_service(cfg):
                 print('%s 目录下不存在图片文件, 请确认路径是否正确！' % cfg.source)
 
         # (4) 是否继续检测
-        continue_detect_flg = input('是否继续检测图片 (y/n):')
+        continue_detect_flg = input('\n是否继续检测图片 (y/n)>').strip()
 
         while continue_detect_flg not in [Constant.Y, Constant.Y_LOWER, Constant.N, Constant.N_LOWER]:
-            continue_detect_flg = input('输入错误, 是否继续检测图片(y/n):')
+            continue_detect_flg = input('输入错误, 是否继续检测图片(y/n)>').strip()
 
         detect_flg = True if continue_detect_flg in [Constant.Y, Constant.Y_LOWER] else False
 
-    input("检测完成! 按任意键退出...")
+    input("\n检测完成! 按任意键退出...")
 
     # 关闭程序
     sys.exit()

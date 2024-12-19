@@ -64,19 +64,21 @@ def detect_mosaic_batch_frames(frames_factory, video_writer, first_detection_mod
         batch = frames_factory.batch_number
         current_frames = frames_factory.frames[batch]
 
+        # 车牌检测
+        first_detection_results = first_detection_model.predict(current_frames, imgsz=frame_size, conf=cfg.plate_conf,
+                                                                iou=cfg.plate_iou,
+                                                                device=cfg.device, verbose=False)
+        # 人脸检测
+        second_detection_results = second_detection_model.predict(current_frames, imgsz=frame_size, conf=cfg.face_conf,
+                                                                  iou=cfg.face_iou,
+                                                                  device=cfg.device, verbose=False)
+
         for i in range(len(current_frames)):
             frame = current_frames[i]
-            # 车牌检测
-            first_detection_results = first_detection_model.predict(frame, imgsz=frame_size, conf=cfg.plate_conf, iou=cfg.plate_iou,
-                                                                    device=cfg.device, verbose=False)
-            # 人脸检测
-            second_detection_results = second_detection_model.predict(frame, imgsz=frame_size, conf=cfg.face_conf, iou=cfg.face_iou,
-                                                                      device=cfg.device, verbose=False)
-
             # 进行马赛克
             new_frame = frame.copy()
-            first_pred_boxes = first_detection_results[0].boxes
-            second_pred_boxes = second_detection_results[0].boxes
+            first_pred_boxes = first_detection_results[i].boxes
+            second_pred_boxes = second_detection_results[i].boxes
 
             new_frame = add_mosaic_for_img(new_frame, first_pred_boxes, cfg.mosaic_type)
             new_frame = add_mosaic_for_img(new_frame, second_pred_boxes, cfg.mosaic_type)

@@ -84,3 +84,7 @@ def get_print_len(print_cnt, print_str):
     first_len = (print_cnt - len(print_str)) // 2
     last_len = print_cnt - len(print_str) - first_len
     return first_len, last_len
+
+
+def is_positive_integer(input_str):
+    return bool(re.match(r'^[1-9]\d*$', input_str))

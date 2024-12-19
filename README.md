@@ -15,6 +15,6 @@ python map_mosaic.py --source E:\projects\Project_data_mask\image\video_fps4.mp4
 ## video detection by exe
 ```shell
 pip install pyinstaller
-pyinstaller -F --hidden-import=omegaconf map_mosaic.py
+pyinstaller -F --hidden-import=omegaconf map_mosaic.py --distpath=./dist --workpath=./build
 ./dist/map_mosaic.exe
 ```

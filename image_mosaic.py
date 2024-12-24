@@ -21,7 +21,8 @@ def detect_mosaic_images(first_detection_model, second_detection_model, img_file
         # print('[%s/%s] detection ...... ' % (i+1, img_cnt))
 
         img_path = os.path.join(cfg.source, img_file)
-        img_save_path = get_default_save_path(img_path, img_save_dir, Constant.IMAGE_DEFAULT_ADD_CONSTANT)
+        # img_save_path = get_default_save_path(img_path, img_save_dir, Constant.IMAGE_DEFAULT_ADD_CONSTANT)
+        img_save_path = os.path.join(img_save_dir, img_file)
         detect_mosaic_single_img(img_path, first_detection_model, second_detection_model, img_save_path, cfg)
 
         # 更新进度条
@@ -79,7 +80,7 @@ def image_mosaic_service(cfg):
         if file_or_path == Constant.FILE:
             # 接收控制台输入处理后图片的保存路径: 若为目录, 则后缀名默认为原图片_mosaic(后缀与原始图片一致)
             user_input_save_path = (
-                input('\n请输入 【保存路径】(以\\分割, 保存图片格式支持 %s, 默认保存名称为 原图片_mosaic)>' %
+                input('\n请输入 【保存路径】(以\\分割, 保存图片格式支持 %s, 默认保存名称与原图片相同)>' %
                       img_support_extensions)).strip()
 
             # 判断输入的保存路径是否正确
@@ -90,10 +91,9 @@ def image_mosaic_service(cfg):
                 user_input_save_path = input(r'请重新输入>').strip()
                 save_path_flg = check_input_save_path(user_input_save_path, img_support_extensions)
 
-            # 若输入为目录, 则图片保存名称为 原图片_mosaic(后缀与原始图片一致)
+            # 若输入为目录, 则图片保存名称与原图片相同
             if check_path(user_input_save_path) == Constant.DIR:
-                user_input_save_path = get_default_save_path(cfg.source, user_input_save_path,
-                                                             Constant.IMAGE_DEFAULT_ADD_CONSTANT)
+                user_input_save_path = get_default_save_path(cfg.source, user_input_save_path, '')
             cfg.save_path = user_input_save_path
 
             # 处理图片: 检测+打马赛克

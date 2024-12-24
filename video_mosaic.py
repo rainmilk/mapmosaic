@@ -139,7 +139,7 @@ def video_mosaic_service(cfg):
     while detect_flg:
         # (1) 接收控制台输入处理视频路径: 单独视频或者批量路径
         user_input_source = (
-            input('\n请输入 【待处理视频的路径】 (以\\分割, 若输入为视频目录, 则默认批量处理目录下的所有视频)>')).strip()
+            input('\n请输入 【待处理视频的路径】 (windows系统以\\分割, linux系统以/分割, 若输入为视频目录, 则默认批量处理目录下的所有视频)>')).strip()
 
         while not check_source_correct(user_input_source):
             print("输入的不是有效路径！")
@@ -154,7 +154,7 @@ def video_mosaic_service(cfg):
         if file_or_path == Constant.FILE and check_single_path(user_input_source, video_support_extensions):
             # 接收控制台输入处理后视频的保存路径: 若为目录, 则后缀名默认为原视频_mosaic.avi
             user_input_save_path = (
-                input('\n请输入 【保存路径】 (以\\分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s)>'
+                input('\n请输入 【保存路径】 (windows系统以\\分割, linux系统以/分割, 保存视频格式支持 %s, 默认保存名称为 原视频%s)>'
                       % (video_support_extensions,
                          Constant.VIDEO_DEFAULT_ADD_CONSTANT + '.' + Constant.VIDEO_DEFAULT_SAVE_SUFFIX))).strip()
 
@@ -186,7 +186,7 @@ def video_mosaic_service(cfg):
 
             if len(video_files) > 0:
                 # 接收控制台输入处理后视频的保存路径: 批量处理此处只可以输入目录
-                user_input_save_path = (input('\n请输入 【保存目录】 (以\\分割)>')).strip()
+                user_input_save_path = (input('\n请输入 【保存目录】 (windows系统以\\分割, linux系统以/分割)>')).strip()
                 check_save_path = check_path(user_input_save_path)
                 while check_save_path != Constant.DIR:
                     print("错误, 文件目录输入错误或者文件目录不存在！")

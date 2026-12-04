@@ -1,0 +1,5 @@
+ultralytics>=8.4.110
+opencv-python>=4.9.0
+numpy>=1.24.0
+# GPU 服务器无 GUI 环境可改用：
+# opencv-python-headless>=4.9.0
